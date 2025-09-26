@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Car Club</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(20, 20, 20, 0.95);
+      padding: 15px 40px;
+      border-bottom: 1px solid #6a0dad;
+    }
+
+    header h1 {
+      font-size: 28px;
+      color: #fff;
+      letter-spacing: 2px;
+    }
+
+    header h1 span {
+      color: #9a4bff;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #9a4bff;
+    }
+
+    .usuario {
+      color: #9a4bff;
+      margin-right: 15px;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .hero img {
+      width: 50%;
+      max-width: 500px;
+      margin: 0 auto;
+      display: block;
+      filter: drop-shadow(0 0 20px #9a4bff);
+      animation: float 3s ease-in-out infinite;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      color: #9a4bff;
+      margin-top: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #aaa;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    .dashboard-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(30, 30, 30, 0.9);
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0px 0px 10px rgba(154, 75, 255, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0px 0px 20px rgba(154, 75, 255, 0.6);
+    }
+
+    .card h3 {
+      color: #9a4bff;
+      margin: 5px 0;
+    }
+
+    footer {
+      margin-top: auto;
+      background: rgba(20, 20, 20, 0.95);
+      text-align: center;
+      padding: 15px;
+      border-top: 1px solid #6a0dad;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🚗 Car <span>Club</span></h1>
+    <nav>
+      <span class="usuario" id="usuarioNombre"></span> <!-- ✅ Aquí mostramos el nombre -->
+      <a href="#">Inicio</a>
+      <a href="#">Noticias</a>
+      <a href="articulos.html">Artículos</a>
+      <a href="#">Perfil</a>
+      <a href="#" onclick="logout()">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="presentacion-lamborghini-2022-madrid-148-1668103001.jpg" alt="Lamborghini Futurista">
+    <h2>Bienvenido al Club del Futuro</h2>
+    <p>Explora las últimas noticias, artículos y eventos del mundo automovilístico.</p>
+  </section>
+
+  <section class="dashboard-content">
+    <div class="card">
+      <img src="images (1).jpg" alt="Noticias">
+      <h3>Últimas Noticias</h3>
+      <p>Mira lo que está pasando en el mundo de las carreras 🚀</p>
+    </div>
+
+    <div class="card">
+      <img src="images (2).jpg" alt="Eventos">
+      <h3>Eventos</h3>
+      <p>Próximas carreras y exhibiciones cerca de ti 📅</p>
+    </div>
+
+    <div class="card">
+      <img src="images.jpg" alt="Artículos">
+      <h3>Artículos</h3>
+      <p>Lee contenido exclusivo sobre tuning, tecnología y más 📖</p>
+    </div>
+
+    <div class="card">
+      <img src="1140-classic-car-safety-esp.jpg" alt="Perfil">
+      <h3>Mi Perfil</h3>
+      <p>Revisa tus datos y personaliza tu experiencia 👤</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2024 Car Club | Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // ✅ Mostrar nombre del usuario
+    const nombre = localStorage.getItem("usuarioNombre");
+    if (nombre) {
+      document.getElementById("usuarioNombre").textContent = `👋 Hola, ${nombre}`;
+    } else {
+      // Si no hay usuario logueado, redirige al login
+      window.location.href = "/index.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("usuarioNombre");
+      alert("Has cerrado sesión.");
+      window.location.href = "/index.html";
+    }
+  </script>
+</body>
+</html>

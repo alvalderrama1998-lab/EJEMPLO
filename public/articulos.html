@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Artículos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(20, 20, 20, 0.95);
+      padding: 15px 40px;
+      border-bottom: 1px solid #6a0dad;
+    }
+
+    header h1 {
+      font-size: 28px;
+      color: #fff;
+      letter-spacing: 2px;
+    }
+
+    header h1 span {
+      color: #9a4bff;
+    }
+
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #9a4bff;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #9a4bff;
+      margin-bottom: 20px;
+    }
+
+    .articulos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .producto {
+      background: rgba(40, 40, 40, 0.95);
+      border: 1px solid #444;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .producto img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .producto h4 {
+      color: #9a4bff;
+      margin: 5px 0;
+      font-size: 1.1rem;
+    }
+
+    .producto .precio {
+      color: #fff;
+      font-weight: bold;
+      margin: 5px 0;
+    }
+
+    .producto button {
+      background: #9a4bff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .producto button:hover {
+      background: #7d3de6;
+    }
+
+    .producto:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px rgba(154, 75, 255, 0.5);
+    }
+
+    /* ==== Carrito ==== */
+    #carrito {
+      background: rgba(40, 40, 40, 0.95);
+      border: 1px solid #6a0dad;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 30px;
+    }
+
+    #carrito table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    #carrito th, #carrito td {
+      padding: 8px;
+      border-bottom: 1px solid #444;
+      text-align: center;
+    }
+
+    #carrito button {
+      background: #9a4bff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 2px;
+    }
+
+    #carrito button:hover {
+      background: #7d3de6;
+    }
+
+    footer {
+      margin-top: auto;
+      background: rgba(20, 20, 20, 0.95);
+      text-align: center;
+      padding: 15px;
+      border-top: 1px solid #6a0dad;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🚗 Car <span>Club</span></h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="#">Noticias</a>
+      <a href="#">Eventos</a>
+      <a href="#">Perfil</a>
+      <a href="#" onclick="logout()">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Artículos Destacados</h2>
+
+    <div class="articulos-grid">
+      <div class="producto">
+        <img src="partes/biela.jpg" alt="Biela Chevrolet">
+        <h4>Biela Chevrolet N300</h4>
+        <p class="precio">$320.00</p>
+        <button onclick="agregarAlCarrito('Biela Chevrolet N300', 320)">Agregar al carrito 🛒</button>
+      </div>
+      <div class="producto">
+        <img src="partes/bomba.jpg" alt="Kit Bomba Gasolina">
+        <h4>Kit Bomba Gasolina</h4>
+        <p class="precio">$530.00</p>
+        <button onclick="agregarAlCarrito('Kit Bomba Gasolina', 530)">Agregar al carrito 🛒</button>
+      </div>
+      <div class="producto">
+        <img src="partes/pastilla.jpg" alt="Pastillas Freno">
+        <h4>Pastillas de Freno</h4>
+        <p class="precio">$220.00</p>
+        <button onclick="agregarAlCarrito('Pastillas de Freno', 220)">Agregar al carrito 🛒</button>
+      </div>
+      <div class="producto">
+        <img src="partes/filtro.jpg" alt="Filtro de Aire">
+        <h4>Filtro de Aire</h4>
+        <p class="precio">$150.00</p>
+        <button onclick="agregarAlCarrito('Filtro de Aire', 150)">Agregar al carrito 🛒</button>
+      </div>
+    </div>
+
+    <!-- Carrito -->
+    <div id="carrito">
+      <h3>🛒 Carrito de Compras</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Total</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="carrito-body">
+        </tbody>
+      </table>
+      <p><strong>Total a pagar: $<span id="total">0.00</span></strong></p>
+      <button onclick="comprar()">✅ Comprar</button>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2024 Car Club | Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    function guardarCarrito() {
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+    }
+
+    function renderCarrito() {
+      const tbody = document.getElementById("carrito-body");
+      tbody.innerHTML = "";
+      let total = 0;
+      carrito.forEach((item, index) => {
+        const subtotal = item.precio * item.cantidad;
+        total += subtotal;
+        tbody.innerHTML += `
+          <tr>
+            <td>${item.nombre}</td>
+            <td>$${item.precio.toFixed(2)}</td>
+            <td>
+              <input type="number" min="1" value="${item.cantidad}" onchange="actualizarCantidad(${index}, this.value)">
+            </td>
+            <td>$${subtotal.toFixed(2)}</td>
+            <td><button onclick="eliminarProducto(${index})">Eliminar</button></td>
+          </tr>
+        `;
+      });
+      document.getElementById("total").innerText = total.toFixed(2);
+    }
+
+    function agregarAlCarrito(nombre, precio) {
+      const existe = carrito.findIndex(item => item.nombre === nombre);
+      if (existe >= 0) {
+        carrito[existe].cantidad++;
+      } else {
+        carrito.push({ nombre, precio, cantidad: 1 });
+      }
+      guardarCarrito();
+      renderCarrito();
+    }
+
+    function actualizarCantidad(index, nuevaCantidad) {
+      carrito[index].cantidad = parseInt(nuevaCantidad);
+      guardarCarrito();
+      renderCarrito();
+    }
+
+    function eliminarProducto(index) {
+      carrito.splice(index, 1);
+      guardarCarrito();
+      renderCarrito();
+    }
+
+    // ✅ Conexión al backend para guardar en MySQL
+    async function comprar() {
+      if (carrito.length === 0) {
+        alert("El carrito está vacío.");
+        return;
+      }
+
+      try {
+        const response = await fetch("http://localhost:3000/api/compras", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ carrito })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          alert("✅ Compra realizada con éxito. ID de venta: " + data.ventaId);
+          carrito = [];
+          guardarCarrito();
+          renderCarrito();
+        } else {
+          alert("❌ Error en la compra: " + data.message);
+        }
+      } catch (error) {
+        console.error("Error en la compra:", error);
+        alert("Hubo un problema al procesar la compra.");
+      }
+    }
+
+    function logout() {
+      alert("Has cerrado sesión.");
+      window.location.href = "/index.html";
+    }
+
+    renderCarrito();
+  </script>
+
+</body>
+</html>
