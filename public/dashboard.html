@@ -146,12 +146,12 @@
   <header>
     <h1>🚗 Car <span>Club</span></h1>
     <nav>
-      <span class="usuario" id="usuarioNombre"></span> <!-- ✅ Aquí mostramos el nombre -->
+      <span class="usuario" id="usuarioNombre"></span>
       <a href="#">Inicio</a>
       <a href="#">Noticias</a>
       <a href="articulos.html">Artículos</a>
       <a href="#">Perfil</a>
-      <a href="#" onclick="logout()">Cerrar sesión</a>
+      <a href="#" id="logoutBtn">Cerrar sesión</a>
     </nav>
   </header>
 
@@ -192,20 +192,23 @@
   </footer>
 
   <script>
-    // ✅ Mostrar nombre del usuario
-    const nombre = localStorage.getItem("usuarioNombre");
-    if (nombre) {
-      document.getElementById("usuarioNombre").textContent = `👋 Hola, ${nombre}`;
-    } else {
-      // Si no hay usuario logueado, redirige al login
+    // ✅ Verificamos si hay usuario logueado
+    const usuario = localStorage.getItem("usuarioNombre");
+
+    if (!usuario) {
+      // Si no hay sesión, redirige al login
       window.location.href = "/index.html";
+    } else {
+      document.getElementById("usuarioNombre").textContent = `👋 Hola, ${usuario}`;
     }
 
-    function logout() {
+    // ✅ Cerrar sesión
+    document.getElementById("logoutBtn").addEventListener("click", (e) => {
+      e.preventDefault();
       localStorage.removeItem("usuarioNombre");
-      alert("Has cerrado sesión.");
+      alert("👋 Has cerrado sesión.");
       window.location.href = "/index.html";
-    }
+    });
   </script>
 </body>
 </html>

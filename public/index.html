@@ -1,69 +1,46 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iniciar Sesión - Knowledge+</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="login-container">
-    <div class="login-left">
-      <h1 class="logo">Knowledge<span>+</span></h1>
-      <p class="tagline">TU CLAVE PARA TOMAR LAS MEJORES DECISIONES TECNOLÓGICAS</p>
+<script>
+  // ✅ Si ya está logueado, redirige directo al dashboard
+  if (localStorage.getItem("usuarioNombre")) {
+    window.location.href = "/dashboard.html";
+  }
 
-      <form id="loginForm">
-        <div class="input-group">
-          <label for="loginEmail">Correo electrónico</label>
-          <input type="email" id="loginEmail" placeholder="Ingresa tu correo" required />
-        </div>
+  const loginForm = document.getElementById("loginForm");
 
-        <div class="input-group">
-          <label for="loginPassword">Contraseña</label>
-          <input type="password" id="loginPassword" placeholder="Ingresa tu contraseña" required />
-        </div>
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-        <a href="#" class="forgot">¿Olvidaste tu contraseña?</a>
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value.trim();
 
-        <button type="submit" class="btn-login">INICIAR SESIÓN</button>
+    if (!email || !password) {
+      alert("⚠️ Por favor completa todos los campos.");
+      return;
+    }
 
-        <p class="register-text">
-          ¿No tienes cuenta? <a href="#" id="goToRegister">Regístrate aquí</a>
-        </p>
-      </form>
-    </div>
-
-    <div class="login-right">
-      <div class="pattern"></div>
-    </div>
-  </div>
-
-  <script>
-    const loginForm = document.getElementById("loginForm");
-
-    loginForm.addEventListener("submit", async e => {
-      e.preventDefault();
-      const email = document.getElementById("loginEmail").value;
-      const password = document.getElementById("loginPassword").value;
-
-      const res = await fetch("/api/auth/login", {
+    try {
+      const res = await fetch("http://localhost:3000/api/auth/login", { // 👈 URL completa
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password })
+        body: JSON.stringify({ email, password }),
       });
 
+      if (!res.ok) {
+        throw new Error(`Error HTTP: ${res.status}`);
+      }
+
       const data = await res.json();
+      console.log("📩 Respuesta del servidor:", data);
+
       if (data.success) {
+        localStorage.setItem("usuarioNombre", data.user.nombre_usuario);
+        alert(`✅ Bienvenido ${data.user.nombre_usuario}`);
         window.location.href = "/dashboard.html";
       } else {
-        alert(data.message);
+        alert(`⚠️ ${data.message}`);
       }
-    });
-
-    document.getElementById("goToRegister").addEventListener("click", (e) => {
-      e.preventDefault();
-      window.location.href = "/register.html";
-    });
-  </script>
-</body>
-</html>
+    } catch (error) {
+      console.error("❌ Error al conectar con el servidor:", error);
+      alert("❌ Ocurrió un problema al conectar con el servidor.");
+    }
+  });
+</script>

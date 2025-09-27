@@ -8,13 +8,13 @@ const loginRoutes = require("./routes/loginRoutes");
 
 const app = express();
 
-// Conexión a MySQL
+// ✅ Conexión a MySQL
 const db = mysql.createConnection({
   host: process.env.DB_HOST || "localhost",
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASS || "",
   database: process.env.DB_NAME || "login_db",
-  port: process.env.DB_PORT || 3307, // 🔴 PUERTO QUE USAS
+  port: process.env.DB_PORT || 3307, // Ajusta si tu MySQL usa otro puerto
 });
 
 db.connect((err) => {
@@ -29,17 +29,17 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
 
-// Pasamos conexión a las rutas
+// ✅ Pasar conexión a todas las rutas
 app.use((req, res, next) => {
   req.db = db;
   next();
 });
 
-// Rutas de autenticación
-app.use("/api/auth/register", registroRoutes);
-app.use("/api/auth/login", loginRoutes);
+// ✅ Montamos las rutas con prefijo claro
+app.use("/api/auth/register", registroRoutes); // ahora la ruta es /api/auth/register
+app.use("/api/auth/login", loginRoutes); // ahora la ruta es /api/auth/login
 
-// RUTA DE COMPRAS
+// ✅ Endpoint de compras
 app.post("/api/compras", async (req, res) => {
   const { carrito } = req.body;
 
@@ -48,13 +48,9 @@ app.post("/api/compras", async (req, res) => {
   }
 
   try {
-    // Usamos promesas de mysql2 para evitar callbacks anidados
     const dbPromise = db.promise();
-
-    // Calcular total
     const total = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
 
-    // 1️⃣ Insertar en tabla ventas
     const [ventaResult] = await dbPromise.query(
       "INSERT INTO ventas (fecha, total) VALUES (NOW(), ?)",
       [total]
@@ -62,7 +58,6 @@ app.post("/api/compras", async (req, res) => {
 
     const ventaId = ventaResult.insertId;
 
-    // 2️⃣ Insertar cada producto en detalle_ventas
     for (const item of carrito) {
       await dbPromise.query(
         "INSERT INTO detalle_ventas (venta_id, producto, precio, cantidad, subtotal) VALUES (?, ?, ?, ?, ?)",
@@ -78,12 +73,12 @@ app.post("/api/compras", async (req, res) => {
   }
 });
 
-// Página principal
+// ✅ Página principal
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-// Iniciar servidor
+// ✅ Iniciar servidor
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);

@@ -1,43 +1,54 @@
-// controllers/registroController.js
-const bcrypt = require("bcryptjs");
+const bcrypt = require("bcrypt");
 
-exports.registrarUsuario = async (req, res) => {
+const registrarUsuario = async (req, res) => {
   const { nombre_usuario, email, password } = req.body;
 
-  // Validar datos de entrada
+  // ✅ Validación de campos
   if (!nombre_usuario || !email || !password) {
-    return res.status(400).json({ success: false, message: "Todos los campos son obligatorios" });
+    return res.status(400).json({
+      success: false,
+      message: "Todos los campos son obligatorios",
+    });
   }
 
   try {
-    // Verificar si ya existe un usuario con ese correo
-    const [existingUser] = await req.db
-      .promise()
-      .query("SELECT id FROM usuarios WHERE email = ?", [email]);
+    // 🔑 Encriptar contraseña antes de guardar
+    const hashedPassword = await bcrypt.hash(password, 10);
 
-    if (existingUser.length > 0) {
-      return res.status(400).json({ success: false, message: "El correo ya está registrado" });
-    }
+    req.db.query(
+      "INSERT INTO usuarios (nombre_usuario, email, password) VALUES (?, ?, ?)",
+      [nombre_usuario, email, hashedPassword],
+      (err) => {
+        if (err) {
+          console.error("❌ Error MySQL:", err);
 
-    // Encriptar la contraseña antes de guardar
-    const passwordHash = await bcrypt.hash(password, 10);
+          // 📌 Si el error es por email duplicado
+          if (err.code === "ER_DUP_ENTRY") {
+            return res.status(400).json({
+              success: false,
+              message: "El correo electrónico ya está registrado",
+            });
+          }
 
-    // Insertar en la base de datos
-    const [result] = await req.db
-      .promise()
-      .query(
-        "INSERT INTO usuarios (nombre_usuario, email, password_hash, creado_en) VALUES (?, ?, ?, NOW())",
-        [nombre_usuario, email, passwordHash]
-      );
+          return res.status(500).json({
+            success: false,
+            message: "Error al registrar usuario",
+          });
+        }
 
-    res.status(201).json({
-      success: true,
-      message: "Usuario registrado correctamente",
-      id: result.insertId,
-    });
-
+        return res.status(200).json({
+          success: true,
+          message: "Usuario registrado con éxito",
+        });
+      }
+    );
   } catch (error) {
-    console.error("❌ Error al registrar usuario:", error);
-    res.status(500).json({ success: false, message: "Error en el servidor" });
+    console.error("❌ Error interno:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error en el servidor",
+    });
   }
 };
+
+module.exports = { registrarUsuario };

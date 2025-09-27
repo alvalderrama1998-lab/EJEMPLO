@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const { registrarUsuario } = require("../controllers/registroController");
 
-router.post("/", registrarUsuario);
+// ✅ Ruta POST para registrar usuario
+router.post("/register", registrarUsuario);
 
 module.exports = router;
